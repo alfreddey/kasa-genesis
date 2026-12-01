@@ -2,7 +2,7 @@
 #   docker build -f api/Dockerfile -t kasa-api .
 # INSTALL_TTS=false leaves out PyTorch for a small image that runs the tone or silent voice.
 
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 ARG INSTALL_TTS=true
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
@@ -15,7 +15,7 @@ COPY api/pyproject.toml api/README.md /src/api/
 COPY api/kasa /src/api/kasa
 RUN if [ "$INSTALL_TTS" = "true" ]; then pip install "/src/api[tts]"; else pip install /src/api; fi
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
